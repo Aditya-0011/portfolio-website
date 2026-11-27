@@ -122,7 +122,7 @@ async function generateHomeMarkdown() {
     });
   }
 
-  md += `\n[View Full Resume](/resume) | [Contact Me](/contact)`;
+  md += `\n[View Full Resume](/resume.pdf) | [Contact Me](/contact)`;
 
   return md;
 }

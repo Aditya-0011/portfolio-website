@@ -102,9 +102,7 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: 2678400,
   },
   async redirects() {
-    return [
-      { source: "/resume", destination: "/resume.pdf", permanent: false },
-    ];
+    return [{ source: "/resume", destination: "/resume.pdf", permanent: true }];
   },
   async headers() {
     return [
@@ -115,6 +113,10 @@ const nextConfig: NextConfig = {
           {
             key: "Cache-Control",
             value: "no-cache, no-store, must-revalidate",
+          },
+          {
+            key: "Link",
+            value: '<https://adityapunmiya.com/resume.pdf>; rel="canonical"',
           },
         ],
       },

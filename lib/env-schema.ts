@@ -5,6 +5,13 @@ const required = (name: string) =>
 
 const httpUrl = v.pipe(v.string(), v.url(), v.regex(/^https?:\/\//i));
 
+const siteUrl = v.pipe(
+  v.string(),
+  v.url(),
+  v.regex(/^https:\/\//i),
+  v.regex(/[^/]$/),
+);
+
 const optionalId = (pattern: RegExp) =>
   v.pipe(
     v.optional(v.string()),
@@ -18,6 +25,7 @@ export const envSchema = v.object({
   MAIL_PASS: required("MAIL_PASS"),
   MAIL_FROM: required("MAIL_FROM"),
   MAIL_TO: required("MAIL_TO"),
+  SITE_URL: siteUrl,
   MANAGER_BACKEND_URL: httpUrl,
   ARCHITECTURE_URL: httpUrl,
   API_KEY: required("API_KEY"),

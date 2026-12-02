@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "Aditya Punmiya",
-      url: "https://adityapunmiya.com",
+      url: SITE_URL,
     },
   ],
 };
@@ -91,9 +91,9 @@ export default function RootLayout({
               "@graph": [
                 {
                   "@type": "Person",
-                  "@id": "https://adityapunmiya.com/#person",
+                  "@id": `${SITE_URL}/#person`,
                   name: "Aditya Punmiya",
-                  url: "https://adityapunmiya.com/",
+                  url: `${SITE_URL}/`,
                   image:
                     "https://res.cloudinary.com/dijxynt89/image/upload/v1725052376/Aditya_os4fzb.jpg",
                   sameAs: [
@@ -109,13 +109,13 @@ export default function RootLayout({
                 },
                 {
                   "@type": "WebSite",
-                  "@id": "https://adityapunmiya.com/#website",
-                  url: "https://adityapunmiya.com/",
+                  "@id": `${SITE_URL}/#website`,
+                  url: `${SITE_URL}/`,
                   name: "Aditya Punmiya's Portfolio",
                   description:
                     "View my bio, work experience, projects and technologies.",
                   publisher: {
-                    "@id": "https://adityapunmiya.com/#person",
+                    "@id": `${SITE_URL}/#person`,
                   },
                   inLanguage: "en",
                 },

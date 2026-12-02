@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://adityapunmiya.com";
+import { env } from "@/lib/env";
+
+export const SITE_URL = env.SITE_URL;
+export const SITE_HOST = new URL(SITE_URL).host;
 export const SITE_NAME = "Aditya Punmiya";
 export const OG_IMAGE =
   "https://res.cloudinary.com/dijxynt89/image/upload/v1725052376/Aditya_os4fzb.jpg";

@@ -4,7 +4,7 @@ import type { NextConfig } from "next";
 
 import { parseEnv } from "./lib/env-schema";
 
-parseEnv();
+const env = parseEnv();
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -116,7 +116,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: "Link",
-            value: '<https://adityapunmiya.com/resume.pdf>; rel="canonical"',
+            value: `<${env.SITE_URL}/resume.pdf>; rel="canonical"`,
           },
         ],
       },

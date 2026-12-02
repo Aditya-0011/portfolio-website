@@ -7,6 +7,7 @@ import * as v from "valibot";
 
 import { env } from "@/lib/env";
 import { mail } from "@/lib/mail";
+import { SITE_HOST } from "@/lib/metadata";
 import {
   MessageSchema,
   SimpleResponseSchema,
@@ -15,10 +16,7 @@ import {
 
 const TURNSTILE_VERIFY_URL =
   "https://challenges.cloudflare.com/turnstile/v0/siteverify";
-const PRODUCTION_HOSTNAMES = new Set([
-  "adityapunmiya.com",
-  "www.adityapunmiya.com",
-]);
+const PRODUCTION_HOSTNAMES = new Set([SITE_HOST, `www.${SITE_HOST}`]);
 const GENERIC_FAILURE = "Something went wrong. Please try again later.";
 
 async function visitorIp(): Promise<string | undefined> {

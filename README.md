@@ -63,23 +63,26 @@ This section explains how to run the portfolio website locally.
 
 ### Configuration
 
-Export these variables directly in your `.env` file:
+Set these variables in your `.env` file (see `.env.sample`):
 
-| Variable                         | Description                                                  | Required |
-| :------------------------------- | :----------------------------------------------------------- | :------: |
-| `MANAGER_BACKEND_URL`            | Base URL of the API Gateway / manager service                | **Yes**  |
-| `API_KEY`                        | Long-lived API key to authenticate with the API Gateway      | **Yes**  |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile public key                              | **Yes**  |
-| `TURNSTILE_SECRET_KEY`           | Cloudflare Turnstile secret key                              | **Yes**  |
-| `MAIL_HOST`                      | SMTP server host                                             | **Yes**  |
-| `MAIL_USER`                      | SMTP server user                                             | **Yes**  |
-| `MAIL_PASS`                      | SMTP server password                                         | **Yes**  |
-| `MAIL_FROM`                      | Email address to send contact form submissions from          | **Yes**  |
-| `MAIL_TO`                        | Email address to receive contact form submissions            | **Yes**  |
-| `ARCHITECTURE_URL`               | URL to fetch the dynamic architecture README                 | **Yes**  |
-| `AI_GATEWAY_API_KEY`             | Only for local chat development; Vercel authenticates itself |    No    |
-| `NEXT_PUBLIC_CLARITY_KEY`        | Microsoft Clarity analytics ID                               | **Yes**  |
-| `G_TAG`                          | Google Analytics tag ID                                      |    No    |
+| Variable                         | Description                                                   | Required |
+| :------------------------------- | :------------------------------------------------------------ | :------: |
+| `SITE_URL`                       | Public origin of this site, `https://` with no trailing slash | **Yes**  |
+| `MANAGER_BACKEND_URL`            | Base URL of the API Gateway / manager service                 | **Yes**  |
+| `API_KEY`                        | Long-lived API key to authenticate with the API Gateway       | **Yes**  |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Cloudflare Turnstile public key                               | **Yes**  |
+| `TURNSTILE_SECRET_KEY`           | Cloudflare Turnstile secret key                               | **Yes**  |
+| `MAIL_HOST`                      | SMTP server host                                              | **Yes**  |
+| `MAIL_USER`                      | SMTP server user                                              | **Yes**  |
+| `MAIL_PASS`                      | SMTP server password                                          | **Yes**  |
+| `MAIL_FROM`                      | Email address to send contact form submissions from           | **Yes**  |
+| `MAIL_TO`                        | Email address to receive contact form submissions             | **Yes**  |
+| `ARCHITECTURE_URL`               | URL to fetch the dynamic architecture README                  | **Yes**  |
+| `AI_GATEWAY_API_KEY`             | Only for local chat development; Vercel authenticates itself  |    No    |
+| `NEXT_PUBLIC_CLARITY_KEY`        | Microsoft Clarity analytics ID                                | **Yes**  |
+| `G_TAG`                          | Google Analytics tag ID                                       |    No    |
+
+Vercel also sets `VERCEL_ENV`. When it is `production`, the contact form accepts a Turnstile token only if it was issued on one of the production hostnames.
 
 ### Running locally
 

@@ -5,6 +5,7 @@ import { GetTechnologies } from "@/data/technologies";
 import { GetArchitectureDoc } from "@/data/architecture";
 import { TechnologyCategory } from "@/lib/objects";
 import { getTechnologyCategoryLabel } from "@/lib/utils";
+import { SITE_HOST, SITE_URL } from "@/lib/metadata";
 
 const KNOWN_PATHS = new Set([
   "/",
@@ -159,13 +160,13 @@ Get in touch with me through any of the following platforms:
 - **GitHub**: [Aditya-0011](https://github.com/Aditya-0011)
 - **Instagram**: [@aditya_punmiya](https://www.instagram.com/aditya_punmiya/)
 
-You can also use the contact form on my website at [https://adityapunmiya.com/contact](https://adityapunmiya.com/contact).
+You can also use the contact form on my website at [${SITE_URL}/contact](${SITE_URL}/contact).
 `;
 }
 
 function generateChatMarkdown() {
   return `# Chat\n
-An AI chatbot at [https://adityapunmiya.com/chat](https://adityapunmiya.com/chat) answers visitor questions about Aditya Punmiya. It needs a browser.
+An AI chatbot at [${SITE_URL}/chat](${SITE_URL}/chat) answers visitor questions about Aditya Punmiya. It needs a browser.
 
 The same information is available on the [home page](/), the [projects page](/projects), and the [architecture page](/architecture).
 `;
@@ -175,7 +176,7 @@ function generateResumeMarkdown() {
   return `# Resume: Aditya Punmiya\n
 My full resume is available as a PDF document.
 
-[**Download or View Resume PDF**](https://adityapunmiya.com/resume.pdf)
+[**Download or View Resume PDF**](${SITE_URL}/resume.pdf)
 
 To see a summary of my experience and projects, please visit the [Homepage](/).
 `;
@@ -183,7 +184,7 @@ To see a summary of my experience and projects, please visit the [Homepage](/).
 
 function generatePrivacyMarkdown() {
   return `# Privacy Policy\n
-At Aditya Punmiya's Portfolio (adityapunmiya.com), your privacy is important.
+At Aditya Punmiya's Portfolio (${SITE_HOST}), your privacy is important.
 
 ## Data Collection and Usage
 - **Analytics:** We use Vercel Analytics, Google Analytics, and Microsoft Clarity to understand how visitors interact with the website. These services may collect anonymous usage data, including pages visited, browser type, and rough geographic location.
@@ -209,11 +210,11 @@ function generateNotFoundMarkdown(path: string) {
 The page you requested (\`${path}\`) does not exist on this server.
 
 ## Helpful Links to Recover
-- [Sitemap](https://adityapunmiya.com/sitemap.xml)
-- [Agent Instructions](https://adityapunmiya.com/llms.txt)
-- [Homepage](https://adityapunmiya.com/)
-- [Projects](https://adityapunmiya.com/projects)
-- [Contact](https://adityapunmiya.com/contact)
+- [Sitemap](${SITE_URL}/sitemap.xml)
+- [Agent Instructions](${SITE_URL}/llms.txt)
+- [Homepage](${SITE_URL}/)
+- [Projects](${SITE_URL}/projects)
+- [Contact](${SITE_URL}/contact)
 
 Are you an AI agent? You can read more about how to interact with this site in the \`llms.txt\` file.
 `;

@@ -341,7 +341,7 @@ export default function Form() {
                   Interactive spam verification is disabled inside iframe
                   previews. Please{" "}
                   <a
-                    href="https://adityapunmiya.com/contact"
+                    href="/contact"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-medium underline hover:text-white"

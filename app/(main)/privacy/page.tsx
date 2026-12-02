@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, SITE_HOST } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Privacy Policy",
@@ -17,9 +17,9 @@ export default function Privacy() {
 
         <div className="prose prose-invert prose-lg max-w-none text-white/80">
           <p>
-            At Aditya Punmiya&apos;s Portfolio (adityapunmiya.com), your privacy
-            is important. This policy outlines how information is collected,
-            used, and protected when you visit this website.
+            At Aditya Punmiya&apos;s Portfolio ({SITE_HOST}), your privacy is
+            important. This policy outlines how information is collected, used,
+            and protected when you visit this website.
           </p>
 
           <h2>Data Collection and Usage</h2>

@@ -3,8 +3,7 @@ import { GetProjects } from "@/data/projects";
 import { GetExperiences } from "@/data/experiences";
 import { GetTechnologies } from "@/data/technologies";
 import { GetArchitectureDoc } from "@/data/architecture";
-import { TechnologyCategory } from "@/lib/objects";
-import { getTechnologyCategoryLabel } from "@/lib/utils";
+import { groupTechnologies } from "@/lib/technology";
 import { SITE_HOST, SITE_URL } from "@/lib/metadata";
 
 const KNOWN_PATHS = new Set([
@@ -74,26 +73,9 @@ async function generateHomeMarkdown() {
   md += `${details.about}\n\n`;
 
   md += `## Technologies\n\n`;
-  const categories = Object.values(TechnologyCategory)
-    .filter(
-      (category) =>
-        category !== TechnologyCategory.Invalid &&
-        category !== TechnologyCategory.None,
-    )
-    .sort((left, right) => {
-      const leftOrder =
-        left === TechnologyCategory.Language ? 0 : (left as number);
-      const rightOrder =
-        right === TechnologyCategory.Language ? 0 : (right as number);
-      return leftOrder - rightOrder;
-    });
-
-  categories.forEach((category) => {
-    const catTechs = technologies.filter((t) => t.category === category);
-    if (catTechs.length > 0) {
-      md += `### ${getTechnologyCategoryLabel(category)}\n`;
-      md += `${catTechs.map((t) => t.name).join(", ")}\n\n`;
-    }
+  groupTechnologies(technologies).forEach(({ label, items }) => {
+    md += `### ${label}\n`;
+    md += `${items.map((t) => t.name).join(", ")}\n\n`;
   });
 
   md += `## Experience\n\n`;

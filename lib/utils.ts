@@ -12,17 +12,17 @@ export const getTechnologyCategoryLabel = (
     case Category.Backend:
       return "Backend";
     case Category.Db:
-      return "Database";
+      return "Data & Messaging";
     case Category.Language:
       return "Language";
     case Category.Tool:
-      return "Tools";
-    case Category.Academics:
-      return "Academics";
-    case Category.None:
-      return "None";
+      return "DevOps & Tooling";
+    case Category.Apis:
+      return "APIs & Protocols";
+    case Category.Cloud:
+      return "Cloud & Hosting";
     default:
-      return "Invalid";
+      return "Other";
   }
 };
 

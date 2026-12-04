@@ -42,27 +42,25 @@ export const TechnologyCategory = {
   Tool: 5,
   Academics: 6,
   None: 7,
+  Apis: 8,
+  Cloud: 9,
+  Other: 10,
 } as const;
 
 export type TechnologyCategory =
   (typeof TechnologyCategory)[keyof typeof TechnologyCategory];
 
-export const TechnologyCategorySchema = v.optional(
-  v.picklist(
-    [
-      TechnologyCategory.Invalid,
-      TechnologyCategory.Frontend,
-      TechnologyCategory.Backend,
-      TechnologyCategory.Db,
-      TechnologyCategory.Language,
-      TechnologyCategory.Tool,
-      TechnologyCategory.Academics,
-      TechnologyCategory.None,
-    ],
-    "Invalid technology category",
-  ),
-  TechnologyCategory.Invalid,
-);
+export const TechnologyVisibility = {
+  Invalid: 0,
+  Shown: 1,
+  Academic: 2,
+  Hidden: 3,
+} as const;
+
+export type TechnologyVisibility =
+  (typeof TechnologyVisibility)[keyof typeof TechnologyVisibility];
+
+const enumNumber = v.fallback(v.optional(v.number(), 0), 0);
 
 const TechnologySummarySchema = v.object({
   id: v.number(),
@@ -74,16 +72,22 @@ export type TechnologySummary = v.InferOutput<typeof TechnologySummarySchema>;
 
 export const TechnologySchema = v.object({
   ...TechnologySummarySchema.entries,
-  category: TechnologyCategorySchema,
+  category: enumNumber,
+  visibility: enumNumber,
 });
-export type Technology = v.InferOutput<typeof TechnologySchema>;
+export type TechnologyResponse = v.InferOutput<typeof TechnologySchema>;
+
+export type Technology = TechnologySummary & {
+  category: TechnologyCategory;
+  visibility: TechnologyVisibility;
+};
 
 export const TechnologiesResponseSchema = v.object({
   technologies: v.optional(v.array(TechnologySchema), []),
 });
-export type TechnologiesResponse = v.InferOutput<
-  typeof TechnologiesResponseSchema
->;
+export type TechnologiesResponse = {
+  technologies: Technology[];
+};
 
 const technologySummaries = v.optional(v.array(TechnologySummarySchema), []);
 

@@ -1,30 +1,12 @@
 import { GetTechnologies } from "@/data/technologies";
-import { TechnologyCategory } from "@/lib/objects";
+import { groupTechnologies } from "@/lib/technology";
 
 import Card from "@/components/pages/home/technology/Card";
 
 export default async function Grid() {
   const { technologies } = await GetTechnologies();
 
-  const categories = Object.values(TechnologyCategory)
-    .filter(
-      (category) =>
-        category !== TechnologyCategory.Invalid &&
-        category !== TechnologyCategory.None,
-    )
-    .sort((left, right) => {
-      const leftOrder = left === TechnologyCategory.Language ? 0 : left;
-      const rightOrder = right === TechnologyCategory.Language ? 0 : right;
-
-      return leftOrder - rightOrder;
-    });
-
-  const groups = categories
-    .map((category) => ({
-      category,
-      items: technologies.filter((tech) => tech.category === category),
-    }))
-    .filter(({ items }) => items.length > 0);
+  const groups = groupTechnologies(technologies);
 
   return (
     <div className="py-8 sm:py-16">
@@ -46,8 +28,8 @@ export default async function Grid() {
           role="list"
           className="mx-auto mt-6 box-border columns-1 gap-[1em] space-y-4 md:columns-2 lg:columns-3"
         >
-          {groups.map(({ category, items }) => (
-            <Card key={category} Category={category} Technologies={items} />
+          {groups.map(({ id, label, items }) => (
+            <Card key={id} Id={id} Label={label} Technologies={items} />
           ))}
         </ul>
       </div>

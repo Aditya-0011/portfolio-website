@@ -29,6 +29,7 @@ This section explains the technologies and physical layout of the portfolio webs
 - `data/`: Server-side data fetching and integration logic
 - `lib/`: Utility functions and Valibot schemas
 - `public/`: Static assets
+- `tests/`: Unit tests, run with `bun test`
 
 ## Features
 
@@ -40,6 +41,7 @@ This section outlines the capabilities of the portfolio website.
 - **Type-safe validation**: Server API responses and contact forms validate strictly using `valibot`.
 - **AI chatbot**: Streams answers about Aditya using the AI SDK and Vercel AI Gateway. The model is picked in Manager, questions are rate limited through the gateway, and chats are not saved.
 - **Agent-friendly**: Every page is available as markdown through `Accept: text/markdown`, with `llms.txt` and `llms-full.txt` for AI agents.
+- **Technology section**: Technologies set to **Shown** in Manager are grouped by category in this order: Language, Frontend, Backend, Data & Messaging, APIs & Protocols, Cloud & Hosting, DevOps & Tooling and Other. **Academic** ones appear only in a last Academics card, and **Hidden** ones stay out of the section but still show on project and experience cards. The Markdown version of `/` follows the same rules. An unknown category counts as Other, and a missing visibility is derived from the old categories (Academics becomes Academic, None becomes Hidden). The list is cached with the `default` cache profile (revalidated every 15 minutes, in the background on the next visit), so a change in Manager can take a little longer than that to show, or shows at once after a redeploy. The Markdown responses are also cached by the CDN for up to a day.
 - **Search Engine Optimization**: Optimized for search engines with server-side rendering and automatic metadata.
 
 ## Platform routing
